@@ -67,6 +67,8 @@ links:
   cloudflareUrl: https://www.cloudflare.com/
   motdCreatorUrl: https://mctools.org/motd-creator
   ResourceUploaderUrl: https://mc-packs.net/
+  ResourceUploaderUrlAnalog: https://minepack.fr/en/
+  ResourceUploaderUrlAnalog2: https://mcpacks.dev/
   FlagsConfigureUrl: https://flags.sh/
   sshGenerateUrl: https://8gwifi.org/sshfunctions.jsp
 # Ссылки для скачивания плагинов
