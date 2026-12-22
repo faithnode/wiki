@@ -1,0 +1,35 @@
+---
+title: 'Ресурспак для сервера'
+---
+
+# Как установить ресурспак на сервер
+
+## 1. Загрузите ресурспак
+
+Загрузите файл на один из этих сайтов:
+
+- [Сайт 1]({{ links.ResourceUploaderUrl }} "blank")
+- [Сайт 2]({{ links.ResourceUploaderUrlAnalog }} "blank")
+- [Сайт 3]({{ links.ResourceUploaderUrlAnalog2 }} "blank")
+
+<Figure>
+    ![](/assets/minecraft/server-resourcepack/resource-upload.webp)
+</Figure>
+
+> [!IMPORTANT]
+> Максимальный размер файла на этих сайтах – 95 МБ.
+
+## 2. Впишите ссылки в `server.properties`
+
+Откройте файл `server.properties` и заполните две строки:
+- `resource-pack=` – ссылка из поля `Download URL`
+- `resource-pack-sha1=` – значение из поля `SHA-1 Hash`
+
+<Figure>
+    ![](/assets/minecraft/server-resourcepack/resource-configure.webp)
+</Figure>
+
+## 3. Перезапустите сервер
+
+> [!TIP]
+> Можно использовать любой другой файлообменник, если он даёт прямую ссылку на файл. Тогда SHA-1 хэш придётся посчитать самому.

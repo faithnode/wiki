@@ -1,0 +1,5 @@
+# Default metadata of all the pages, a directory _meta.yml and the frontmatter of a page override it
+htmlTitle: "{{ app.name }} • {{ metadata.title }}"
+description: Вики хостинга с подробным описанием функционала.
+keywords: minecraft хостинг, сервер minecraft, аренда minecraft сервера, minecraft hosting, игровой хостинг minecraft, купить minecraft сервер, хостинг для minecraft, minecraft java хостинг, minecraft bedrock хостинг, хостинг с модами, pixelmon сервер хостинг, skyblock хостинг, prison сервер, pvp хостинг minecraft, дешевый minecraft хостинг, лучший хостинг minecraft, minecraft хостинг без лагов, высокопроизводительный хостинг, хостинг с защитой от ddos, облачный minecraft хостинг, выделенный сервер minecraft, vds minecraft, vps minecraft, виртуальный сервер minecraft, управление minecraft сервером, поддержка 24/7, быстрый хостинг, надежный хостинг minecraft, minecraft хостинг россии, бесплатный minecraft сервер, премиум хостинг, vds хостинг, арендовать vds под minecraft
+category: Хостинг

@@ -1,0 +1,85 @@
+---
+title: 'Иконка, описание и слоты'
+---
+
+# Как поставить иконку, описание и количество слотов
+
+## 1. Иконка сервера
+
+### 1.1 Измените размер картинки
+
+Иконка должна быть размером `64x64` пикселя. Размер можно поменять в любом онлайн-редакторе или в Photoshop.
+
+### 1.2 Загрузите иконку на сервер
+
+Переименуйте файл в `server-icon.png` и перенесите его в корневую папку сервера.
+
+### 1.3 Перезапустите сервер
+
+После перезапуска иконка появится в списке серверов.
+
+<Figure>
+    ![](/assets/minecraft/set-icon-n-description/ready-icon.webp)
+</Figure>
+
+---
+
+## 2. Описание сервера
+
+### 2.1 Создайте текст
+
+Текст описания (MOTD) можно оформить на сайте [MOTD Creator]({{ links.motdCreatorUrl }} "blank"). Там можно выбрать цвет и стиль текста и выровнять его по центру.
+
+Когда текст готов, скопируйте код для Spigot.
+
+<Figure>
+    ![](/assets/minecraft/set-icon-n-description/motd-create.png)
+</Figure>
+
+### 2.2 Вставьте текст в настройки
+
+Откройте файл `server.properties`.
+
+<Figure>
+    ![](/assets/minecraft/set-icon-n-description/file-manager.webp)
+</Figure>
+
+Найдите строку `motd=` и вставьте после знака равенства скопированный код.
+
+<Figure>
+    ![](/assets/minecraft/set-icon-n-description/change-motd.webp)
+</Figure>
+
+### 2.3 Перезапустите сервер
+
+Описание появится в списке серверов.
+
+<Figure>
+    ![](/assets/minecraft/set-icon-n-description/ready-motd.webp)
+</Figure>
+
+---
+
+## 3. Количество слотов
+
+### 3.1 Откройте файл `server.properties`
+
+<Figure>
+    ![](/assets/minecraft/set-icon-n-description/file-manager.webp)
+</Figure>
+
+### 3.2 Измените число слотов
+
+Найдите строку `max-players=20` и замените 20 на нужное число.
+
+<Figure>
+    ![](/assets/minecraft/set-icon-n-description/max-players.webp)
+</Figure>
+
+### 3.3 Перезапустите сервер
+
+Новое число слотов появится в списке серверов.
+
+<Figure>
+    ![](/assets/minecraft/set-icon-n-description/ready-slots.webp)
+</Figure>

@@ -1,0 +1,28 @@
+name: '{{ app.name }}'
+legal:
+  # Информация об юридическом лице
+  name: 'ИП Глушинский Роман Дмитриевич'
+  inn: '524926071605'
+  ogrn: '324527500027446'
+  createdAt: 11 Мая 2021
+contact:
+  emails:
+    # Почты
+    general: 'contact@faithnode.com'
+    support: 'help@faithnode.com'
+    abuse: 'abuse@faithnode.com'
+    partner: 'partner@faithnode.com'
+    list:
+      - email: '{{ organization.contact.emails.general }}'
+        description: 'Email для общих вопросов'
+      - email: '{{ organization.contact.emails.support }}'
+        description: 'Email для технической поддержки'
+      - email: '{{ organization.contact.emails.abuse }}'
+        description: 'Email для сообщений о нарушениях'
+      - email: '{{ organization.contact.emails.partner }}'
+        description: 'Email для рекламы и предложений'
+  social:
+    # Социальные сети
+    vk: 'https://vk.com/faithnode'
+    telegram: 'https://t.me/faithnode'
+    discord: 'https://discord.gg/S7cbjQZJ4F'
