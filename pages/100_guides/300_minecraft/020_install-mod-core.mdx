@@ -1,0 +1,79 @@
+---
+title: 'Смена ядра: Forge, NeoForge, Fabric'
+---
+
+# Как сменить ядро или версию сервера (Forge, NeoForge, Fabric)
+
+## 1. Удалите старые файлы
+
+Выключите сервер и удалите все папки во вкладке «Файлы».
+
+> [!CAUTION]
+> Все данные сервера будут удалены. Если они нужны, сначала сохраните их.
+
+<Figure>
+    ![](/assets/minecraft/install-core/delete-files.webp)
+</Figure>
+
+## 2. Скачайте установщик
+
+Выберите нужное ядро и версию в [списке ядер](/resources/minecraft/cores).
+
+## 3. Скачайте серверные файлы
+
+Запустите установщик и выберите, что нужно скачать серверные файлы (скриншот ниже). По умолчанию выбрана последняя версия, при необходимости смените её.
+
+Заранее создайте пустую папку и укажите её в установщике как путь для установки.
+
+<Figure>
+    ![](/assets/minecraft/install-mod-core/download-core.webp)
+</Figure>
+
+## 4. Заархивируйте файлы
+
+Когда установщик закончит, упакуйте содержимое папки в архив `.zip`.
+
+<Figure>
+    ![](/assets/minecraft/install-mod-core/create-archive.webp)
+</Figure>
+
+## 5. Загрузите архив на сервер
+
+Загрузите архив на сервер по [SFTP](/guides/sftp/connect-winscp) и распакуйте его во вкладке «Файлы».
+
+<Figure>
+    ![](/assets/minecraft/install-mod-core/unpack-archive.webp)
+</Figure>
+
+## 6. Выберите версию Java
+
+Во вкладке «Настройки» поставьте версию Java, которая подходит вашему ядру. Какая версия нужна, написано в [таблице версий Java](/resources/minecraft/recommended-java).
+
+<Figure>
+    ![](/assets/minecraft/install-mod-core/change-java.webp)
+</Figure>
+
+## 7. Измените команду запуска
+
+Там же, в «Настройках», укажите команду запуска `bash run.sh`.
+
+<Figure>
+    ![](/assets/minecraft/install-mod-core/change-startup.webp)
+</Figure>
+
+## 8. Примите EULA
+
+Запустите сервер. Он сразу выключится, так и должно быть: пока вы не приняли лицензионное соглашение EULA, сервер не работает.
+
+Откройте во вкладке «Файлы» файл `eula.txt` и замените `eula=false` на `eula=true`.
+
+> [!TIP]
+> Если файла `eula.txt` нет, создайте его сами.
+
+<Figure>
+    ![](/assets/minecraft/install-core/accept-eula.webp)
+</Figure>
+
+## 9. Готово
+
+Запустите сервер. Он будет работать на выбранном ядре и версии Minecraft.

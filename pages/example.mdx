@@ -1,11 +1,10 @@
 ---
 title: 'Примеры'
-description: 'Описание страницы в метаданных'
-category: 'example'
+description: 'Все компоненты и элементы форматирования для предпросмотра'
+hidden: true
+index: false
 showUpdatedAt: true
 editLink: true
-hidden: true
-keywords: 'Уникальные кейворды страницы'
 authors:
   roma4ka: https://github.com/poma4ka
   watereks: https://github.com/watereks
@@ -21,6 +20,12 @@ quidem quo rem sapiente sequi sit suscipit ullam. Lorem [blank](# "blank") [down
 Ad, asperiores **aspernatur assumenda** culpa *debitis exercitationem* in  ~~provident~~ quia <kbd>Alt</kbd> voluptatem! Consequuntur
 earum in ipsum iusto magnam <mark>neque perferendis veritatis</mark>. Delectus.
 
+Ещё варианты: ***жирный курсив***, <b>тег b</b> и <i>тег i</i>, <small>мелкий текст</small>, <abbr title="Central Processing Unit">CPU</abbr> (наведите курсор),
+<dfn>определение</dfn>, ~~зачёркнутый `код`~~, сочетание клавиш <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>,
+перенос строки<br />внутри абзаца и автоссылка https://example.com.
+
+Экранирование: \*не курсив\*, \`не код\`.
+
 ***
 
 ## Цитата
@@ -33,13 +38,66 @@ earum in ipsum iusto magnam <mark>neque perferendis veritatis</mark>. Delectus.
 > sequi tempora unde vel velit voluptatibus? Aliquid aspernatur beatae blanditiis commodi consequuntur cumque doloribus ea,
 > est facilis fugiat illum incidunt maiores odit perferendis provident recusandae, reiciendis ut veritatis voluptates, voluptatum.
 
+> Цитата с вложенной цитатой:
+>
+> > Вложенная цитата второго уровня.
+>
+> А ещё в цитате бывают списки и код:
+>
+> - первый пункт
+> - второй пункт
+>
+> ```bash
+> echo "код в цитате"
+> ```
+
+---
+
+## Изображения
+
+Картинка открывается в просмотрщике по клику (колесо и щипок — масштаб, Esc или жест «назад» — закрыть).
+
+![Картинка с подписью alt](/assets/example.webp)
+
+Картинка-ссылка не открывает просмотрщик:
+
+[![Картинка-ссылка](/assets/example.webp "blank")](https://example.com)
+
 ---
 
 ## Фигура
 
 <Figure title="Красивая картинка">
-    ![](/assets/example.png)
+    ![](/assets/example.webp)
 </Figure>
+
+Фигура без подписи:
+
+<Figure>
+    ![](/assets/example.webp)
+</Figure>
+
+---
+
+## Заголовки
+
+### Заголовок третьего уровня
+
+#### Заголовок четвёртого уровня
+
+##### Заголовок пятого уровня
+
+###### Заголовок шестого уровня
+
+---
+
+## Ссылки и переменные
+
+Ссылка в новой вкладке: [FaithNode]({{ links.siteUrl }} "blank"), ссылка на скачивание: [файл](# "download"),
+внутренняя ссылка: [Навигатор](/), ссылка на якорь: [к заголовкам](#заголовки),
+обычная внешняя ссылка: [Example](https://example.com), ссылка с кодом: [`config.yml`](#).
+
+Переменные подставляются из `variables/`, например адрес сайта: {{ links.siteUrl }}.
 
 ---
 
@@ -66,15 +124,101 @@ const WikiModule = ({ content, title, menu }: WikiModuleProps) => {
 Блок с текстом который можно скопировать
 ```
 
+```bash
+#!/bin/bash
+for file in *.log; do
+    echo "Processing $file"
+done
+```
+
+```json
+{
+    "name": "faithnode",
+    "version": 1,
+    "private": true,
+    "tags": ["wiki", "docs"]
+}
+```
+
+```yaml
+server:
+  port: 25565
+  motd: "FaithNode"
+  whitelist: false
+```
+
+```html
+<div class="card">
+    <a href="/guides">Гайды</a>
+</div>
+```
+
+```properties
+server-port=25565
+online-mode=true
+```
+
+Длинная строка без переносов:
+
+```
+java -Xms2G -Xmx2G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -jar server.jar --nogui
+```
+
+```ts title="src/config.ts"
+export const config = {
+    port: 3000,
+};
+```
+
+```diff title="Изменения"
+- const port = 3000;
++ const port = Number(process.env.PORT);
+  app.listen(port);
+```
+
 ---
 
 ## Авто-сетка
 
 <Grid width="300">
 
-    ![](/assets/example.png)
+    ![](/assets/example.webp)
 
-    ![](/assets/example.png)
+    ![](/assets/example.webp)
+
+</Grid>
+
+Колонки другой ширины:
+
+<Grid width="140">
+
+![](/assets/example.webp)
+
+![](/assets/example.webp)
+
+![](/assets/example.webp)
+
+![](/assets/example.webp)
+
+</Grid>
+
+---
+
+## Карточки
+
+Ссылка-карточка внутри `Grid`: `title` обязателен, `href`, `icon` (эмодзи) и `blank` (новая вкладка) — нет, описание пишется внутри. Работает только в `.mdx`.
+
+<Grid width="240">
+
+<Card icon="⚙️" title="Гайды" href="/guides">Инструкции по настройке серверов.</Card>
+
+<Card icon="📦" title="Ресурсы" href="/resources">Ядра, плагины и версии Java.</Card>
+
+<Card icon="💬" title="Поддержка" href="https://faithnode.net" blank>Ссылка в новой вкладке.</Card>
+
+<Card icon="📝" title="Без ссылки">Карточка не обязана быть ссылкой.</Card>
+
+<Card title="Без иконки" href="/guides">Иконка тоже необязательна.</Card>
 
 </Grid>
 
@@ -91,10 +235,53 @@ const WikiModule = ({ content, title, menu }: WikiModuleProps) => {
 
 1. Lorem.
 2. Lorem.
- 1. Lorem.
- 1. Lorem.
- 2. Lorem.
+   1. Lorem.
+   2. Lorem.
+   3. Lorem.
 3. Lorem.
+
+Нумерация буквами и римскими цифрами (HTML):
+
+<ol type="a">
+  <li>Lorem.</li>
+  <li>Lorem.</li>
+</ol>
+
+<ol type="A">
+  <li>Lorem.</li>
+  <li>Lorem.</li>
+</ol>
+
+<ol type="i">
+  <li>Lorem.</li>
+  <li>Lorem.</li>
+</ol>
+
+<ol type="I">
+  <li>Lorem.</li>
+  <li>Lorem.</li>
+</ol>
+
+Список с абзацами и вложенным кодом:
+
+- Первый пункт.
+
+  Второй абзац первого пункта.
+
+  ```bash
+  echo "код в списке"
+  ```
+
+- Второй пункт.
+
+Список определений:
+
+<dl>
+  <dt>Термин</dt>
+  <dd>Определение термина.</dd>
+  <dt>Другой термин</dt>
+  <dd>Его определение.</dd>
+</dl>
 
 ---
 
@@ -123,6 +310,19 @@ const WikiModule = ({ content, title, menu }: WikiModuleProps) => {
 | `&4`    | Тёмно-красный    | <Hex>#AA0000</Hex> |
 | `&5`    | Тёмно-фиолетовый | <Hex>#AA00AA</Hex> |
 
+Выравнивание колонок и разметка внутри ячеек:
+
+| Влево | По центру | Вправо |
+|:------|:---------:|-------:|
+| `code` | **жирный** | [ссылка](#) |
+| Длинный текст в ячейке, который переносится на несколько строк при узком экране | <kbd>Ctrl</kbd> | 1 234 |
+
+Широкая таблица (прокрутка на узком экране):
+
+| Колонка 1 | Колонка 2 | Колонка 3 | Колонка 4 | Колонка 5 | Колонка 6 | Колонка 7 | Колонка 8 |
+|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|
+| Значение значение | Значение значение | Значение значение | Значение значение | Значение значение | Значение значение | Значение значение | Значение значение |
+
 ---
 
 ## Цветной блок
@@ -138,21 +338,226 @@ const WikiModule = ({ content, title, menu }: WikiModuleProps) => {
     А у меня свой цвет
 </ColorBlock>
 
+<ColorBlock color="orange">orange</ColorBlock>
+<ColorBlock color="yellow">yellow</ColorBlock>
+<ColorBlock color="blue">blue</ColorBlock>
+<ColorBlock color="purple">purple</ColorBlock>
+<ColorBlock color="crimson">crimson</ColorBlock>
+
 ---
 
 ## Открывающийся список
 
-<Details summary="Lorem ipsum dolor sit amet.">
-    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur dolorum provident reiciendis reprehenderit
-    suscipit veniam vitae. Consequuntur debitis enim et eveniet inventore placeat quibusdam quis ratione vel veniam.
-    Aspernatur commodi debitis dolore eos error esse eveniet ex excepturi fugiat ipsam labore molestias ratione, sed
-    sint sunt tempora veritatis, voluptate! Natus!
-</Details>
-<Details
-    summary="Lorem ipsum dolor sit amet, consectetur adipisicing elit. Delectus dignissimos eveniet fugiat fugit in ipsam itaque iusto laudantium minima natus neque non porro qui quo rerum, sapiente vero voluptas voluptatum.">
-    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur dolorum provident reiciendis reprehenderit
-    suscipit veniam vitae. Consequuntur debitis enim et eveniet inventore placeat quibusdam quis ratione vel veniam.
-    Aspernatur commodi debitis dolore eos error esse eveniet ex excepturi fugiat ipsam labore molestias ratione, sed
-    sint sunt tempora veritatis, voluptate! Natus!
-</Details>
+<details>
+<summary>Lorem ipsum dolor sit amet.</summary>
 
+Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur dolorum provident reiciendis reprehenderit
+suscipit veniam vitae. Consequuntur debitis enim et eveniet inventore placeat quibusdam quis ratione vel veniam.
+Aspernatur commodi debitis dolore eos error esse eveniet ex excepturi fugiat ipsam labore molestias ratione, sed
+sint sunt tempora veritatis, voluptate! Natus!
+
+</details>
+<details>
+<summary>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Delectus dignissimos eveniet fugiat fugit in ipsam itaque iusto laudantium minima natus neque non porro qui quo rerum, sapiente vero voluptas voluptatum.</summary>
+
+Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur dolorum provident reiciendis reprehenderit
+suscipit veniam vitae. Consequuntur debitis enim et eveniet inventore placeat quibusdam quis ratione vel veniam.
+Aspernatur commodi debitis dolore eos error esse eveniet ex excepturi fugiat ipsam labore molestias ratione, sed
+sint sunt tempora veritatis, voluptate! Natus!
+
+</details>
+
+Открытый по умолчанию и с разметкой внутри:
+
+<details open>
+<summary>Открыт сразу</summary>
+
+
+Обычный текст, **жирный** и `код`.
+
+- пункт списка
+- ещё пункт
+
+```bash
+echo "код внутри"
+```
+
+</details>
+
+Вложенные списки:
+
+<details>
+<summary>Внешний</summary>
+
+
+Текст внешнего списка.
+
+<details>
+<summary>Внутренний</summary>
+
+
+Текст внутреннего списка.
+
+</details>
+
+</details>
+
+---
+
+## Вложенные компоненты
+
+<Callout type="warning">
+
+Выноска содержит список и код:
+
+1. Первый шаг.
+2. Второй шаг: `command --flag`.
+
+<details>
+<summary>И открывающийся список</summary>
+
+
+Внутри выноски.
+
+</details>
+
+</Callout>
+
+<Tabs>
+
+<Tab title="Выноска во вкладке">
+
+<Callout type="tip">Выноска внутри вкладки.</Callout>
+
+</Tab>
+
+<Tab title="Список и таблица">
+
+- Пункт списка во вкладке.
+
+| A | B |
+|---|---|
+| 1 | 2 |
+
+</Tab>
+
+</Tabs>
+
+<Steps>
+
+1. Шаг с выноской.
+
+   <Callout type="note">Выноска внутри шага.</Callout>
+
+2. Шаг с вкладками.
+
+</Steps>
+
+---
+
+## Индексы и сноски
+
+Вода — H<sub>2</sub>O, площадь — 10 м<sup>2</sup>. Сноска появляется внизу страницы[^1], а вторая — тоже[^second].
+
+[^1]: Текст первой сноски.
+[^second]: Текст второй сноски со [ссылкой](https://example.com).
+
+---
+
+## Выноски
+
+> [!NOTE]
+> Примечание в стиле GitHub: полезная информация, которую стоит учесть.
+
+> [!TIP]
+> Совет — как сделать лучше.
+
+> [!IMPORTANT]
+> Важное — то, без чего не обойтись.
+
+> [!WARNING]
+> Предупреждение — возможные проблемы.
+
+> [!CAUTION]
+> Осторожно — опасные действия.
+
+<Callout type="tip">
+
+Внутри выноски можно использовать любую разметку.
+
+- Пункт списка
+- Ещё один пункт
+
+</Callout>
+
+---
+
+## Вкладки
+
+<Tabs>
+
+<Tab title="Windows">
+
+Инструкция для **Windows**: откройте `cmd` и выполните команду.
+
+```bash
+ping example.com
+```
+
+</Tab>
+
+<Tab title="Linux">
+
+Инструкция для **Linux**: откройте терминал.
+
+</Tab>
+
+<Tab title="macOS">
+
+Инструкция для **macOS**.
+
+</Tab>
+
+</Tabs>
+
+---
+
+## Шаги
+
+<Steps>
+
+1. Создайте сервер.
+
+   Выберите игру и тариф, затем оплатите заказ.
+
+2. Подключитесь к консоли.
+
+3. Запустите игру:
+
+   ```bash
+   ./start.sh
+   ```
+
+</Steps>
+
+---
+
+## Значки
+
+Статусы: <Badge>Черновик</Badge> <Badge color="blue">Новое</Badge> <Badge color="green">Работает</Badge> <Badge color="orange">Бета</Badge> <Badge color="red">Устарело</Badge> <Badge color="purple">Pro</Badge>
+
+---
+
+## Дерево файлов
+
+<FileTree>
+
+- server/
+  - plugins/
+    - Essentials.jar
+    - Vault.jar
+  - world/
+  - server.properties
+  - start.sh
+
+</FileTree>

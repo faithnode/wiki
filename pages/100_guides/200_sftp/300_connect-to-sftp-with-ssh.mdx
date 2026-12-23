@@ -1,0 +1,115 @@
+---
+title: 'SFTP с SSH-ключом'
+---
+
+# Подключение к серверу по SFTP с SSH-ключом
+
+С SSH-ключом не нужно вводить пароль. Один ключ работает на всех ваших серверах.
+
+## 1. Создайте ключ
+
+Откройте [генератор SSH-ключей]({{ links.sshGenerateUrl }} "blank") и выберите тип `ed25519`. В поле `Passphrase` можно задать пароль для ключа, тогда его будут спрашивать при каждом подключении.
+
+<Figure>
+    ![](/assets/sftp/ssh/generate-ssh.webp)
+</Figure>
+
+## 2. Сохраните ключи на компьютере
+
+Сохраните `Private key` и `Public key` в папку `C:\Users\ВАШЕ-ИМЯ-ПОЛЬЗОВАТЕЛЯ\.ssh`.
+
+**Private key**
+
+<Steps>
+
+1. Создайте текстовый файл `id_rsa`.
+2. Вставьте в него `Private key` и сохраните.
+3. Удалите расширение файла, чтобы он назывался просто `id_rsa`.
+
+</Steps>
+
+**Public key**
+
+<Steps>
+
+1. Создайте текстовый файл `public.txt`.
+2. Вставьте в него `Public key` и сохраните.
+
+</Steps>
+
+В папке должны лежать два файла:
+
+<FileTree>
+
+- .ssh/
+  - id_rsa
+  - public.txt
+
+</FileTree>
+
+> [!CAUTION]
+> Никому не передавайте `Private key` и файл `id_rsa`.
+
+<Figure>
+    ![](/assets/sftp/ssh/save-ssh.webp)
+</Figure>
+
+## 3. Добавьте ключ в панель Pterodactyl
+
+Название ключа может быть любым. В поле «Публичный ключ» вставьте `Public key` из файла `public.txt`.
+
+<Figure>
+    ![](/assets/sftp/ssh/ssh-settings.webp)
+</Figure>
+
+<Figure>
+    ![](/assets/sftp/ssh/add-ssh.webp)
+</Figure>
+
+## 4. Подключитесь по SFTP
+
+<Tabs>
+
+<Tab title="WinSCP">
+
+Скачать: [WinSCP]({{ links.winscpDownloadUrl }} "blank").
+
+<Steps>
+
+1. Введите адрес сервера и имя пользователя.
+2. Нажмите `Ещё` → `SSH` → `Аутентификация`.
+3. Нажмите на три точки рядом с полем `Файл закрытого ключа` и выберите `id_rsa`.
+4. Нажмите `ОК`, затем `Войти`.
+
+</Steps>
+
+Сервер пустит вас без пароля.
+
+<Figure>
+    ![](/assets/sftp/ssh/connect-with-ssh-winscp.webp)
+</Figure>
+
+</Tab>
+
+<Tab title="FileZilla">
+
+Скачать: [FileZilla]({{ links.filezillaDownloadUrl }} "blank").
+
+<Steps>
+
+1. Введите адрес сервера и имя пользователя.
+2. Откройте `Редактирование` → `Настройки` → `SFTP`.
+3. Нажмите `Добавить файл с ключом` и выберите `id_rsa`.
+4. Нажмите `OK`, затем `Быстрое соединение`.
+
+</Steps>
+
+Сервер пустит вас без пароля.
+
+<Figure>
+    ![](/assets/sftp/ssh/connect-with-ssh-filezilla.webp)
+</Figure>
+
+</Tab>
+
+</Tabs>

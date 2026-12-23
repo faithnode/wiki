@@ -8,7 +8,8 @@ dev: ## Запускает сервер разработки
 		-p ${PORT}:80 \
 		--env WIKI_PROVIDER=local \
 		--env WIKI_PROVIDER_LOCAL_PATH=/opt/wiki \
-		--env CACHE_TIME=1 \
-		--env FORCE_CACHE_TIME=1 \
-		-v "$(PWD)":/opt/wiki registry.gitlab.com/faithnode/lk/wiki-front:${TAG}
+		--env CACHE_LIFETIME=1000 \
+		--env APP_NAME=FaithNode \
+		--env NAV_TITLE=FaithNode \
+		-v "$(PWD)":/opt/wiki registry.gitlab.com/faithnode/faithnode/wiki-front:${TAG}
 .PHONY: dev

@@ -1,0 +1,47 @@
+---
+title: 'FileZilla'
+---
+
+# Подключение к серверу по SFTP через FileZilla
+
+SFTP – это защищённый способ передавать файлы между компьютером и сервером. Через него удобно загружать большие файлы, которые не проходят через веб-панель.
+
+## 1. Установите FileZilla
+
+Скачайте и установите [FileZilla]({{ links.filezillaDownloadUrl }} "blank").
+
+<Figure>
+    ![](/assets/sftp/filezilla/filezilla.png)
+</Figure>
+
+## 2. Найдите данные для подключения
+
+Вам понадобятся:
+- IP-адрес сервера
+- порт
+- логин
+- пароль
+
+Все они есть в панели управления сервером Pterodactyl.
+
+Ещё проще нажать кнопку `Открыть SFTP`. Она сама запустит SFTP-клиент на вашем компьютере и подключит его к серверу.
+
+<Figure>
+    ![](/assets/sftp/filezilla/credentials.webp)
+</Figure>
+
+## 3. Подключитесь к серверу
+
+Введите данные и нажмите «Быстрое подключение».
+
+<Figure>
+    ![](/assets/sftp/filezilla/filezilla-connection.webp)
+</Figure>
+
+## 4. Готово
+
+Вы видите файлы сервера.
+
+<Figure>
+    ![](/assets/sftp/filezilla/filezilla-connected.webp)
+</Figure>
